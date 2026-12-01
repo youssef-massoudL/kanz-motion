@@ -1,6 +1,6 @@
 # Video production: start here
 
-Repository: https://github.com/yasserr98/kanz-motion (public: no GitHub account needed, only [Git](https://git-scm.com/downloads) installed).
+Repository: https://github.com/youssef-massoudL/kanz-motion (public: no GitHub account needed, only [Git](https://git-scm.com/downloads) installed).
 
 **Use Claude with the Codex plugin installed, enabled and authenticated.** This is the operator workflow selected for this handover: Claude works through the video-production steps, with Codex available through its plugin for the required production work. Confirm that Claude can invoke Codex before starting; this guide does not install or configure the plugin for you.
 
@@ -8,7 +8,7 @@ The engine itself uses local Python, Node.js, Chromium and ffmpeg. Claude and it
 
 ## Setup
 
-1. Clone this repository (`git clone https://github.com/yasserr98/kanz-motion.git`; no account or login needed) and
+1. Clone this repository (`git clone https://github.com/youssef-massoudL/kanz-motion.git`; no account or login needed) and
    open the folder in Claude with the Codex plugin enabled. "Download ZIP" also works; [UPDATE.md](UPDATE.md) updates either.
 2. Read `AGENTS.md` (the checklist) and `docs/RULES.md` (the rules in force). Historical research notes are not new approval.
 3. Install Python 3.11+, Node.js 18+ and ffmpeg, then run the following from the repository folder:

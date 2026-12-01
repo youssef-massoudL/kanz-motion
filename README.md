@@ -55,7 +55,7 @@ voice note ─► transcribe (word timings) ─► cut retakes, tighten pauses, 
 Needs Python 3.11+, Node.js 18+, `ffmpeg` on PATH and (for voice notes) [`uv`](https://docs.astral.sh/uv/).
 
 ```bash
-git clone https://github.com/yasserr98/kanz-motion.git
+git clone https://github.com/youssef-massoudL/kanz-motion.git
 cd kanz-motion
 npm ci
 python -m pip install -r requirements.txt
@@ -268,7 +268,7 @@ rules, and never put real market numbers on screen without a source.
 ## Sharing this repo
 
 The repo is public: send the link. No GitHub account is needed to clone or update it, only Git installed
-(`git clone https://github.com/yasserr98/kanz-motion.git`). A "Download ZIP" copy works too: `docs/UPDATE.md`
+(`git clone https://github.com/youssef-massoudL/kanz-motion.git`). A "Download ZIP" copy works too: `docs/UPDATE.md`
 updates either kind of folder, with or without Git. Editors only pull; their projects and videos stay on their
 machine and never go back to GitHub (AGENTS.md, "Which copy you are in"). They get the engine and shared assets:
 engine, brand fonts, objects, drawn scenes, sounds and the worked examples. They do **not** get `.env` (keys),

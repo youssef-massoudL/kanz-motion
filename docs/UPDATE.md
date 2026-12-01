@@ -1,6 +1,6 @@
 # Getting the latest Kanz Motion (editors)
 
-Paste the prompt below into Claude, opened in your `kanz-motion` folder. It brings in Ahmed's latest engine and keeps
+Paste the prompt below into Claude, opened in your `kanz-motion` folder. It brings in the latest engine (Youssef's repo, the main one since 2026-10-30) and keeps
 every video you made exactly where it is. Your projects and renders never go to GitHub.
 
 **Nothing to sign up for.** The repository is public: no GitHub account, login, token or GitHub MCP is needed, only an
@@ -9,7 +9,7 @@ installed.
 
 ```text
 Update my Kanz Motion folder (this folder) to the latest version from the public GitHub repo
-https://github.com/yasserr98/kanz-motion (branch main). It is public: no GitHub account, login, token or GitHub MCP
+https://github.com/youssef-massoudL/kanz-motion (branch main). It is public: no GitHub account, login, token or GitHub MCP
 is needed, so do not ask me for any. My own projects, voices, renders and .env stay on this machine: never commit,
 push, delete or overwrite them.
 
@@ -18,7 +18,7 @@ Pick the route:
 - Route B otherwise (the folder came from a ZIP, or Git is not installed). Do not install Git just for this.
 
 Route A (Git, no account):
-1. `git status --short`, then `git fetch https://github.com/yasserr98/kanz-motion.git main`.
+1. `git status --short`, then `git fetch https://github.com/youssef-massoudL/kanz-motion.git main`.
    If `git merge-base HEAD FETCH_HEAD` prints nothing, this copy predates the 2026-10-21 history clean-up and cannot
    merge: do not merge, rebase or `reset --hard`. Instead follow Route B steps 1-5 on this folder, then run
    `git reset FETCH_HEAD` (plain, never `--hard`: it moves only Git's pointer and index, and changes no file in the
@@ -36,7 +36,7 @@ Route A (Git, no account):
 5. Never run `git reset --hard`, `git clean`, `git checkout -- .`, `git push` or `git commit`; never drop a stash.
 
 Route B (no Git, download the ZIP):
-1. Download https://github.com/yasserr98/kanz-motion/archive/refs/heads/main.zip into a new temporary folder outside
+1. Download https://github.com/youssef-massoudL/kanz-motion/archive/refs/heads/main.zip into a new temporary folder outside
    this one (PowerShell: Invoke-WebRequest + Expand-Archive; macOS/Linux: curl -L + unzip). It unpacks to
    `kanz-motion-main/`.
 2. Compare it with this folder and list for me: files that are new, files that changed, and which of my projects
@@ -59,6 +59,16 @@ Then (both routes):
 7. Re-read AGENTS.md, README.md and the "Recent changes" list in docs/UPDATE.md, then tell me in a few lines what is new
    and which of my videos I should re-render to get a fix.
 ```
+
+Recent changes (2026-12-01, no re-render needed):
+
+- **The update comes from Youssef's repo.** The main engine moved to `github.com/youssef-massoudL/kanz-motion` on
+  2026-10-30; the prompt above fetches from there. A copy that still points at `yasserr98/kanz-motion` gets no new rules.
+- **Winning formula** (`docs/WINNING-FORMULA.md`, rules WIN-1..4, MGV-1..6): what our best videos do, the recipes to
+  rank higher when picking moments, the craft rules for cutting and rendering, and how to make better motion-graphics
+  videos. Claude loads it on its own (`CLAUDE.md`).
+- **Editing formula** (`docs/EDITING-FORMULA.md`, rules EDIT-1..10): the shape of a winning reel and the cutting steps
+  from raw recording to posted reel, re-cuts and rough-cut finishing. Also loaded by `CLAUDE.md`.
 
 Recent changes (2026-10-21, no re-render needed):
 
