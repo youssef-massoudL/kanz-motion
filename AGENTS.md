@@ -22,6 +22,9 @@ disagrees with RULES.md, RULES.md wins.
    for graphics (MOT rules): pick the generated piece (`K.mx.*`) that carries each line; library objects only for a
    plain thing. Then look up components in `docs/LOOK-V2.md` / `docs/PACE.md` when you use them, not up front.
    `docs/VOX-RESEARCH-FINDINGS.md` is historical background, not required.
+4. **[docs/WINNING-FORMULA.md](docs/WINNING-FORMULA.md)** before picking moments, ranking candidates, storyboarding
+   or rendering: what our best videos do (recipes R1-R7, the ranking score, craft rules, motion-graphics rules; WIN and
+   MGV rules). It boosts matches, it does not exclude new ideas.
 
 ## Which copy you are in
 

@@ -1,1 +1,2 @@
 @AGENTS.md
+@docs/WINNING-FORMULA.md

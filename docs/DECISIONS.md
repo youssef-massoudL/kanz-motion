@@ -404,3 +404,14 @@ existing runtime behavior. The four approved drawn-scene references are the expl
   after the last word (PACE-6 stays 0.4 s for every other reel). Earlier on the template: graphics only in the split
   with him ("make the animation split the screen with shaaban not cut completely"), the keyword in dark purple.
   Rule: SHORT-19.
+
+## 2026-12-01
+
+- **Winning formula** (Youssef: "every time I make a video it looks for this working formula. Do not limit to it but
+  when ranking videos or selecting give them higher ranking, when making and rendering reels follow their style").
+  Built from the content review of the videos posted to 30 Nov 2026 (X, Instagram, Facebook, TikTok); the
+  private numbers stay in the Kanz working folder, the rules are in `docs/WINNING-FORMULA.md`. Rules: WIN-1..4.
+- **Better motion-graphics videos** (Youssef: "add rules for making better Motion graphics videos"). Face-less motion
+  has not become a hit on X or TikTok; on Instagram the Egypt-money data races beat the usual but were rarely
+  shared; most viewers leave early whatever the length. Length: "It shouldnt be just 25-35 but thats better": shorter
+  is preferred, the idea sets the length. Rules: MGV-1..6, guide section 7 of WINNING-FORMULA.md.

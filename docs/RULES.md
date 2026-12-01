@@ -117,6 +117,24 @@ In force since 2026-10-30 (Youssef). Guide: [MOTION-LANGUAGE.md](MOTION-LANGUAGE
 | MOT-6 | Never a light that follows the graphic (a moving light pool or spotlight on the focus); pieces carry their own lighting. `K.mx.light` is removed (a no-op) | lint `follow-light` (warn) |
 | MOT-7 | A graphic shares the screen with him (the 50/50 split) or cuts in alone for at most 3 s and cuts back to him (face or split); never a board on its own over 3 s, never a board handing on to another board. Lay boards out for both views (in the split the board shows at 0.8 above the seam, where the subtitles sit). Not waivable: recut | lint `board-alone` (motion-layer shorts) |
 
+## Winning formula
+
+In force since 2026-12-01 (Youssef), from the content review of everything posted. Guide, recipes and the ranking
+score: [WINNING-FORMULA.md](WINNING-FORMULA.md).
+
+| Id | Rule | Check |
+| --- | --- | --- |
+| WIN-1 | When picking or ranking moments, reels or re-releases, tag each candidate with a recipe (R1-R7 or "test") and add the formula score; recipe matches rank higher, about 1 in 4 slots stay for labelled tests | eye, picker output |
+| WIN-2 | Frame 0 is the line that carries the idea: a belief about his money broken with a number, a risk as a sum, or a truth about the viewer; never a general lesson or a definition | eye |
+| WIN-3 | About 40 s (30-45); longer only when every second answers the question; never cut the line that carries the point, its setup or its example | eye |
+| WIN-4 | Caption = the strongest line word for word, then why, then a question answerable in one word or a number; cover = his face and the line | eye |
+| MGV-1 | Motion videos: put him in when there is footage (graphic in the split, or his face asking the question for the first 3 s); face-less only for articles, infographics and data races, voiced when possible | eye |
+| MGV-2 | Face-less motion is about his money in pounds (a data race, Egypt's market, a sum he owns); not abstract concepts or foreign news | eye |
+| MGV-3 | Face-less opening: a question the viewer can guess, over the object it is about, from frame 1; never an empty board, a definition or a logo | eye, `hook` |
+| MGV-4 | The first answer (the winner, the size of the loss) lands before about 10 s; the rest explains it | eye |
+| MGV-5 | Face-less length: as short as the idea allows, 25-35 s when that carries it; longer when the idea needs it, each extra beat earns its place (a new device and a new fact, voiced when possible); the camera only cuts, no drift or zoom on empty space | eye |
+| MGV-6 | End on the answer and who to send it to (or «القرار قرارك»), never a card; post face-less reels to Instagram and Facebook first, X only quoted by Ahmed, TikTok only voiced | eye |
+
 ## Sound
 
 | Id | Rule | Check |
