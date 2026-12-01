@@ -135,6 +135,23 @@ score: [WINNING-FORMULA.md](WINNING-FORMULA.md).
 | MGV-5 | Face-less length: as short as the idea allows, 25-35 s when that carries it; longer when the idea needs it, each extra beat earns its place (a new device and a new fact, voiced when possible); the camera only cuts, no drift or zoom on empty space | eye |
 | MGV-6 | End on the answer and who to send it to (or «القرار قرارك»), never a card; post face-less reels to Instagram and Facebook first, X only quoted by Ahmed, TikTok only voiced | eye |
 
+## Editing formula
+
+In force since 2026-12-01 (Youssef). How the best reels are cut, step by step: [EDITING-FORMULA.md](EDITING-FORMULA.md).
+
+| Id | Rule | Check |
+| --- | --- | --- |
+| EDIT-1 | Choose only moments where he is on camera full frame in those seconds; gallery tiles and screen shares are not camera; search the library for the same talk on camera | eye, face width |
+| EDIT-2 | Cold open: the strongest line lifted from inside the moment at frame 0, his face, title over it from frame 0, no graphics, then a hard cut to the reel's start | eye, `title` |
+| EDIT-3 | Start from the whole moment and remove only silences, fillers, stutters, repeats, true asides, names, dated details and back-references; keep the setup, the example, the frame of every strong word, a saying's setup and a metaphor's consequences; never reorder a strong word away from its line | eye, cut record |
+| EDIT-4 | Cut silences at measured gaps (`pauses.py gaps`, `footage.py` snapping), never from transcript word times; cut workshop footage with `--no-tighten` and joins; pauses that carry a rhythm list stay | `mid-word-cut`, ear |
+| EDIT-5 | Prove every cut: speech in the cut matches the source, each join heard by a large model and by ear, cut strips looked at; a join-check false fail is proved the other ways and written in `script.md` | ship, ear |
+| EDIT-6 | Crop on his face (not his hands), the attendee strip and dark bands out of both crops | eye, cut strips |
+| EDIT-7 | End on his face about 0.2-0.4 s after the last word; never a promise card, logo card or hook replay | ship ending |
+| EDIT-8 | Before delivery, watch the final MP4 start to finish as a stranger, sound on; every strong word framed, no second only filling | eye |
+| EDIT-9 | Re-cut an underperforming reel by changing the smallest thing: first 2 s, cover or caption; keep the cut that worked elsewhere | eye |
+| EDIT-10 | A rough cut the user made is finished, not rebuilt: keep it exact, add only what was asked, conform proxies to full resolution | eye |
+
 ## Sound
 
 | Id | Rule | Check |

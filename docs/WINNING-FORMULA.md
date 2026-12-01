@@ -4,7 +4,7 @@ Read this before you **pick, rank, script, cut, caption or render** a Kanz video
 reels, motion-graphics reels, pickers and re-releases. It comes from the content review of everything Kanz posted on
 X, Instagram, Facebook and TikTok (to 30 Nov 2026). The rules are here; the private numbers behind
 them stay in the Kanz working folder (`WINNING-FORMULA.md` next to this repo, when it is there). Rule ids WIN and MGV are
-listed in [RULES.md](RULES.md).
+listed in [RULES.md](RULES.md). How to cut them, step by step: [EDITING-FORMULA.md](EDITING-FORMULA.md).
 
 **How to use it**
 

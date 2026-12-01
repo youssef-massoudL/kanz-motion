@@ -415,3 +415,8 @@ existing runtime behavior. The four approved drawn-scene references are the expl
   has not become a hit on X or TikTok; on Instagram the Egypt-money data races beat the usual but were rarely
   shared; most viewers leave early whatever the length. Length: "It shouldnt be just 25-35 but thats better": shorter
   is preferred, the idea sets the length. Rules: MGV-1..6, guide section 7 of WINNING-FORMULA.md.
+- **Editing formula in the repo** (Youssef: "I want the editing formula on the repo not just the winning formula").
+  `docs/EDITING-FORMULA.md`: the shape of a winning reel (cold open, setup, point and example, payoff, end on his face),
+  the cutting steps from raw recording to posted reel, how to re-cut a reel that underperformed, and the cuts that review
+  rounds sent back (Package 01-04: tight cuts at measured gaps, context over length, cold open with no graphics, on
+  camera only, no card endings). Rules: EDIT-1..10.

@@ -25,6 +25,8 @@ disagrees with RULES.md, RULES.md wins.
 4. **[docs/WINNING-FORMULA.md](docs/WINNING-FORMULA.md)** before picking moments, ranking candidates, storyboarding
    or rendering: what our best videos do (recipes R1-R7, the ranking score, craft rules, motion-graphics rules; WIN and
    MGV rules). It boosts matches, it does not exclude new ideas.
+5. **[docs/EDITING-FORMULA.md](docs/EDITING-FORMULA.md)** before cutting a short, re-cutting a reel or finishing a
+   rough cut: the shape of a winning reel and the cutting steps (EDIT rules).
 
 ## Which copy you are in
 
