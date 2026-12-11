@@ -214,7 +214,8 @@ def main():
         pw = words_from_alignment(res.get("alignment") or res["normalized_alignment"])
         a0, a1 = 0.0, None
         if a.pause is not None:  # trim the model's own edge silence so every pause is exactly --pause plus ~0.25 s
-            a0, a1 = max(0.0, pw[0]["start"] - 0.05), pw[-1]["end"] + 0.2
+            # the last paragraph keeps a longer tail (+0.5 s): the final word's last sound was being cut (user, 2026-11-09)
+            a0, a1 = max(0.0, pw[0]["start"] - 0.05), pw[-1]["end"] + (0.5 if i == len(paras) - 1 else 0.2)
         cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(mp3), "-ss", str(a0)] + (["-to", str(a1)] if a1 else [])
         subprocess.run(cmd + ["-ar", "48000", "-ac", "1", str(wav)], check=True)
         for w in pw:

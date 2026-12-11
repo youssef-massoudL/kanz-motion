@@ -172,7 +172,7 @@ def test_library_manifest_lists_every_object():
     names = {p.name for p in (objects.ROOT / "library/objects").glob("kanz-*.png")}
     listed = objects.statuses()
     assert names == set(listed)
-    assert {o["status"] for o in listed.values()} <= {"approved", "candidate", "rejected"}
+    assert {o["status"] for o in listed.values()} <= {"approved", "candidate", "rejected", "retired"}
 
 
 def test_ship_stops_at_lint(project, monkeypatch, capsys):

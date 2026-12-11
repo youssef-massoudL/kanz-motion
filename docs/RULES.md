@@ -152,6 +152,12 @@ In force since 2026-12-01 (Youssef). How the best reels are cut, step by step: [
 | EDIT-9 | Re-cut an underperforming reel by changing the smallest thing: first 2 s, cover or caption; keep the cut that worked elsewhere | eye |
 | EDIT-10 | A rough cut the user made is finished, not rebuilt: keep it exact, add only what was asked, conform proxies to full resolution | eye |
 
+## Paper kit
+
+| Id | Rule | Checked by |
+| --- | --- | --- |
+| PAPER-1 | New reels may use the cut-paper kit ([PAPER-KIT.md](PAPER-KIT.md)), light or dark: the same style, one switch. The user approves the storyboard before the build; every number on a board is a checked fact, said by him or marked «مثال»; a move with the same object is not repeated within the last 3 kit videos without a reason | `engine/card.py board`, `build` |
+
 ## Sound
 
 | Id | Rule | Check |
@@ -177,7 +183,7 @@ In force since 2026-12-01 (Youssef). How the best reels are cut, step by step: [
 | SHORT-9 | Every picture belongs to the line; no decorative props | eye |
 | SHORT-10 | Before delivery, check 12-frame strips around every cut in the final MP4: `make.py ship` writes `out/cuts-<version>.jpg` and fails on charcoal, flash, half-built and one-frame flags and face-track jumps | ship cut strips |
 | SHORT-11 | Workshop/live footage: motion inserts alternate between a 50/50 split screen (tracked face + board) and a full-screen board, clean cuts in the pauses; reuse the shared split/tracking helpers | eye |
-| SHORT-12 | In the 50/50 split the subtitles sit in the middle, centred on the seam (on its board side when his face is right under it); on face-only and board-only moments they return to their usual place, never over his eyes or mouth; when his face reaches the band they move down (below his chin, at most to y 1500), never up over his head (`kanz-footage.js` capTopFor) (`kanz-split.js`, `kanz-footage.js`) | `caption-switch`, `on-face` |
+| SHORT-12 | In the 50/50 split the subtitles sit in the middle, centred on the seam (on its board side when his face is right under it); on face-only and board-only moments they return to their usual place, never over his eyes or mouth; when his face reaches the band they move down (below his chin, at most to y 1500), never up over his head (`kanz-footage.js` capTopFor) (`kanz-split.js`, `kanz-footage.js`). **Paper look**: in the split they sit exactly on the tear between the graphic and his video; everywhere else they end at y 1426, inside the TikTok and Instagram safe zone, at one height for the whole reel (`kanz-paper.js` CAPY) | `caption-switch`, `on-face` |
 | SHORT-13 | Where the voice is joined (two passages or a removed pause), total silence is about 0.25 s (Casino H v12 used a 0.2 s gap); the picture cuts clean. Never place a join or pause from transcript word edges alone: confirm it on the source waveform and by listening. When a syllable sounds clipped, check the source for its own jump cut and show short source/context listening options before choosing. Workshop footage has its dead air tightened by default (`footage_track.py` runs `tighten_footage.py`: pauses over 0.42 s cut to 0.30 s at word boundaries; `--no-tighten` keeps them) | `footage.py` (edges snap into measured pauses), `tighten_footage.py`, ship `joins` (`joincheck.py`), ear |
 | SHORT-14 | Shorts cut from long videos and lives: subtitles are always Egyptian Arabic, even where he speaks English (translate the meaning; keep his voice as is; keep the verbatim transcript in a comment in `script.md`). Only for cut-out shorts, not voice-note or script Reels | `captions.py` (Latin words fail) |
 | SHORT-15 | Every cut-out short (YouTube and workshop): his face, full screen or in the split, is on screen at least 50% of the runtime; boards only where the line explains a mechanism, says a number or names something, and those inserts move | `face-share` (2026-10-18 defaults; legacy workshop check unchanged) |

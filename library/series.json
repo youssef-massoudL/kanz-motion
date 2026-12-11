@@ -1,0 +1,54 @@
+{
+ "_": "One look per series (approved by Youssef, 11 Dec 2026). Read by engine/card.py, runtime/kanz-paper.js, engine/paper_cover.py and Kanz Studio. Change a look here and every new video and cover follows. title: torn | calendar | note | ticket | strips | app | dictionary. sounds: [file in library/sfx, second, gain].",
+ "order": ["question", "myth", "proof", "reply", "any", "story", "race", "radar", "word"],
+ "series": {
+  "question": {
+   "name": "Workshop question", "tag": "سؤال من الورشة", "hint": "The question, then Ahmed answers", "look": "Purple tag, white torn paper",
+   "types": ["reel-face"], "title": "torn", "sheet": "white", "strip": "purple", "accent": "#6a25a0", "ink": "#1c0b29",
+   "sounds": [["pop/pluck-01", 0.02, 0.4], ["tape/stick-01", 0.14, 0.45]]
+  },
+  "myth": {
+   "name": "Money myth", "tag": "خرافات الفلوس", "hint": "A belief about money, then a stamp", "look": "Red torn paper, then a stamp",
+   "types": ["reel-face", "motion"], "title": "torn", "sheet": "red", "strip": "red", "accent": "#c9301c", "ink": "#ffffff", "until": 3.2, "size": 0.84,
+   "extra": [{"key": "stamp", "label": "Stamp", "def": "تهيؤات", "at": 1}],
+   "sounds": [["paper/tear-01", 0.02, 0.45], ["hit/soft-heavy-03", 0.78, 0.6]]
+  },
+  "proof": {
+   "name": "He said it, then what?", "tag": "قالها… وبعدين؟", "hint": "A dated call and what happened after", "look": "Blue calendar page",
+   "types": ["reel-face"], "title": "calendar", "strip": "blue", "accent": "#1f4b8f", "ink": "#1c0b29",
+   "extra": [{"key": "date", "label": "When he said it", "def": "", "at": 0.5, "need": true}],
+   "sounds": [["paper/pages-01", 0.02, 0.5], ["click/pen-01", 0.45, 0.4]]
+  },
+  "reply": {
+   "name": "Comment reply", "tag": "رد على كومنت", "hint": "A real comment, then Ahmed answers", "look": "Yellow note, big and then small",
+   "types": ["reel-face"], "title": "note", "strip": "ink", "accent": "#8a6200", "ink": "#1c0b29", "until": 1.5,
+   "extra": [{"key": "who", "label": "Small line on the note", "def": "تعليق من متابع", "at": 0.5}],
+   "sounds": [["pop/drop-01", 0.04, 0.45], ["tape/stick-03", 1.28, 0.35]]
+  },
+  "any": {
+   "name": "Any other reel", "tag": "", "hint": "The paper style, no series name", "look": "Torn paper strips",
+   "types": ["reel-face", "motion"], "title": "strips", "strip": "", "accent": "#6a25a0", "ink": "#1c0b29", "sounds": []
+  },
+  "story": {
+   "name": "Money story", "tag": "حكاية فلوس", "hint": "A story or an article, usually no face", "look": "Green ticket on paper",
+   "types": ["motion", "reel-face"], "title": "ticket", "strip": "green", "accent": "#0f6a51", "ink": "#ffffff",
+   "sounds": [["coin/coins-03", 0.1, 0.45], ["hit/wood-light-01", 0.85, 0.5]]
+  },
+  "race": {
+   "name": "Money race", "tag": "سباق الفلوس", "hint": "Assets compared, with real objects", "look": "Paper and objects at real size",
+   "types": ["motion", "reel-face"], "title": "torn", "sheet": "white", "strip": "purple", "accent": "#6a25a0", "ink": "#1c0b29",
+   "sounds": [["coin/coins-01", 0.1, 0.45]]
+  },
+  "radar": {
+   "name": "Radar how-to", "tag": "الرادار.. إزاي؟", "hint": "One thing the app does, on the real app", "look": "Clean lilac, the phone in the middle",
+   "types": ["motion", "reel-face"], "title": "app", "sheet": "white", "strip": "lav", "accent": "#6a25a0", "ink": "#1c0b29", "page": "clean",
+   "sounds": []
+  },
+  "word": {
+   "name": "Kanz dictionary", "tag": "قاموس كنز", "hint": "One word, what it means, one picture", "look": "White page, black edge",
+   "types": ["motion", "reel-face"], "title": "word", "sheet": "white", "strip": "ink", "accent": "#6a25a0", "ink": "#1c0b29", "page": "page",
+   "extra": [{"key": "ask", "label": "Small line under the word", "def": "يعني إيه؟", "at": 0.5}],
+   "sounds": [["typewriter/keys-01", 0.05, 0.4], ["typewriter/bell-01", 0.62, 0.3]]
+  }
+ }
+}

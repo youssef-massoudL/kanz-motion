@@ -115,7 +115,7 @@ def resolve_cues(cues, t0=0.0):
         by_cat.setdefault(m["category"], []).append(m["file"])
     rng, resolved = random.Random(7), []
     for c in sorted(cues, key=lambda c: c["t"]):
-        files = by_cat.get(c["cat"])
+        files = [c["cat"] + ".wav"] if "/" in c["cat"] else by_cat.get(c["cat"])  # "paper/tear-01" = that exact sound (series titles)
         if not files or c["t"] < t0:
             continue
         f = files[(c["pick"] * 7 + rng.randrange(3)) % len(files)]

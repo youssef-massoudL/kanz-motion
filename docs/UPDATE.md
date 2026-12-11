@@ -60,6 +60,14 @@ Then (both routes):
    and which of my videos I should re-render to get a fix.
 ```
 
+Recent changes (2026-12-11, no re-render needed):
+
+- **New look, the paper kit:** nine series (workshop question, money myth, he said it, comment reply, any other reel, money story, money race, Radar
+  how-to, Kanz dictionary), each with its own title and cover, light or dark. Start with `python engine/card.py new`; the guide is
+  `docs/PAPER-KIT.md`. Older videos are unchanged.
+- **Install again once:** `python -m pip install -r requirements.txt` (OpenCV and SciPy are new there). The first storyboard makes the paper art on your
+  computer, about a minute and 80 MB; it happens once.
+
 Recent changes (2026-12-01, no re-render needed):
 
 - **The update comes from Youssef's repo.** The main engine moved to `github.com/youssef-massoudL/kanz-motion` on

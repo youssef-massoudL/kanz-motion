@@ -1,4 +1,7 @@
 node_modules/
+# the paper art is made on each computer by engine/paper_art.py (about 76 MB); only the two 3D chips are kept
+library/paper/*
+!library/paper/chip-*.png
 .env*
 !.env.example
 **/*.log

@@ -32,7 +32,7 @@ def short_project(proj, words, fps=24, tracked=True, kind="live"):
         wav.setparams((1, 2, footage.SR, 0, "NONE", "not compressed"))
         wav.writeframes(audio.tobytes())
     tr = {"duration": n / fps, "segments": [{"start": words[0]["start"], "end": words[-1]["end"], "words": words}],
-          "cut_from": {"source": "source.mp4", "ranges": [{"out_start": 0.0}]}}
+          "cut_from": {"source": "source.mp4", "ranges": [{"start": 0.0, "end": 1.0, "out_start": 0.0}]}}
     (proj / "transcript.json").write_text(json.dumps(tr), encoding="utf-8")
     (proj / "assets" / "faces.json").write_text(json.dumps({"kind": kind}), encoding="utf-8")
     if tracked:

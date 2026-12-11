@@ -420,3 +420,16 @@ existing runtime behavior. The four approved drawn-scene references are the expl
   the cutting steps from raw recording to posted reel, how to re-cut a reel that underperformed, and the cuts that review
   rounds sent back (Package 01-04: tight cuts at measured gaps, context over length, cold open with no graphics, on
   camera only, no card endings). Rules: EDIT-1..10.
+
+## 2026-12-11
+
+- **Paper kit, light and dark** (Youssef 2026-12-10: "I like this so much, even if I do it dark mode I still want the same style"; 2026-12-11: "yes" to
+  building it as a kit with a card per video, a storyboard to approve before a build, a facts list and a variety check).
+  `docs/PAPER-KIT.md`, `runtime/kanz-paper.js`, `engine/card.py`, `engine/paper_art.py`. Rule: PAPER-1.
+- **Paper look: card at the top, subtitles higher** (Youssef 2026-12-11: "Card at top - IN video and cover and raise the subtitels -- it's
+  important to notice tiktok and instagram safe zones"; "in a talking head video when we add graphic the text should be between the video and
+  graphic"). The question, myth, he-said-it and comment cards sit at the top in the video, his eyes and mouth clear under them; the myth card is a bit smaller
+  (`size` in `library/series.json`). Covers were tried with the card at the top too and went back the same day ("I like the old covers more, lock the
+  old covers"): title under his face, locked. Phone size and zoom in a Radar how-to are chosen per video.
+  Text stays between y 270 and 1440. Subtitles end at y 1426; in a split they sit on the tear. Replaces "at most to y 1500" for the paper look
+  only. His face is found with `engine/face_points.py` (eyes, mouth, chin per frame). Rule: SHORT-12.
