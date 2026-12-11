@@ -436,3 +436,6 @@ existing runtime behavior. The four approved drawn-scene references are the expl
 - **New styles, same way of working** (Youssef 2026-12-11: "why over complicate this, I want it to just be like the old ones but with the new styles, i can edit or tell
   claude what to do in the same way as before"). `make.py new`/`script` start in the paper look, `--style` names it, `make.py style` changes it, `make.py silent` times a
   video with no voice from `script.md`; review and ship are the old ones. `card.py` stays for Kanz Studio. Rule: PAPER-1.
+- **Image posts and news in the paper style** (Youssef 2026-12-11, picks on the designs page). In: the cut note, the piles, the three roads, the Friday report with real photos, breaking in
+  black and in the newspaper, a decision in one picture and in three, a big move with its chart, the news video, and the lessons and news posts approved earlier the same day. Out: the
+  strong-line post ("Keep the covers as we agreed upon it"), counted calendar pages, the lines chart, the one-story scenario, the Friday report with objects, the bear. Rule: POST-1.

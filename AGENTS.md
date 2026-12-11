@@ -35,6 +35,8 @@ disagrees with RULES.md, RULES.md wins.
 - **Any other clone is an editor's copy:** projects, voices and MP4s stay on that machine; never `git add`, commit or push,
   never ask the editor to (REPO-2). They hand the MP4 over directly. Updates: [docs/UPDATE.md](docs/UPDATE.md) (REPO-3).
 
+**A picture, not a video** ("make a post", "a design", "breaking news", "the Friday report", "a news video"): follow [docs/POSTS.md](docs/POSTS.md), not the steps below (POST-1).
+
 ## Make a video ("create a video", "make a Reel")
 
 Work in this folder, even if the chat opened in the Kanz repo or a Kanz worktree (use the absolute path).

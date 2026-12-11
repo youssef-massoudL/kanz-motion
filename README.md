@@ -49,6 +49,8 @@ voice note ─► transcribe (word timings) ─► cut retakes, tighten pauses, 
 - **Paper kit and series** (2026-12-11): the cut-paper look, light and dark, for new reels with or without his face. Nine series, each with its
   own title and cover (`library/series.json`), a blank starter for each (`library/starters/`). Same steps as before: `make.py script <name> --style story`,
   then review and ship. The art is made on your computer the first time. Guide: [docs/PAPER-KIT.md](docs/PAPER-KIT.md).
+- **Image posts and news** (2026-12-11): the same paper style for pictures (numbers, comparisons, scenarios, lessons, the Friday report, breaking news, decisions) and a short
+  news video. The words and numbers go in one file, nobody edits code: `python engine/post.py list`. Guide: [docs/POSTS.md](docs/POSTS.md).
 - **Rendering** (quiz 2026-10-20, Q8): local by default, one Chromium job at a time across all checkouts.
   `KANZ_RENDER_HOST` alone never routes a job remotely. Only when Ahmed asks, add `--host` to
   `make.py render`, `ship` or `remix`; `--local` remains an accepted no-op.
@@ -243,6 +245,7 @@ with its check; `projects/_guards-demo` shows every one, clean and broken):
 | `brand/` | Kanz fonts (Thmanyah Display, IBM Plex Sans Arabic with its OFL licence), logo and colour tokens (from the Kanz repo's `assets/kanz-brand-current`) |
 | `library/objects/` | grayscale editorial objects (from the Kanz motion library), `manifest.json` (approved / candidate status of each) and their `PROVENANCE-*.md` generation records |
 | `library/series.json`, `library/starters/` | the look of each series, and the blank scene a new project starts with (paper kit) |
+| `library/posts.json` | the kinds of image posts and their blank pages (`engine/post.py`) |
 | `library/paper/` | the paper art, made by `engine/paper_art.py` on each computer (only the two 3D chips are in Git) |
 | `library/scenes/` | the four approved drawn-scene references (Live C v10 style) and their prompts, for causes, actors and stories (EXPL-1) |
 | `library/backgrounds/` | the approved charcoal grain background |

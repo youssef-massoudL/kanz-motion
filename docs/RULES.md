@@ -158,6 +158,12 @@ In force since 2026-12-01 (Youssef). How the best reels are cut, step by step: [
 | --- | --- | --- |
 | PAPER-1 | New videos start in the cut-paper look ([PAPER-KIT.md](PAPER-KIT.md)), light or dark, with the same commands and steps as before; its pieces (`P.*`) take the place of the worked example's scene, `K.motion` and the image pass. The old look only when asked (`--style old`). Every number on a board is a checked fact, said by him or marked «مثال» | `engine/make.py --style`, `style`, `engine/lint.py` |
 
+## Image posts and news
+
+| Id | Rule | Checked by |
+| --- | --- | --- |
+| POST-1 | Image posts and news are made with `engine/post.py` ([POSTS.md](POSTS.md)), in the approved designs. Every number on a picture or in its caption has a row with its source and date, or the picture says «مثال»; the user approves the board before the final pictures are made. Reel covers are not made there | `engine/post.py board`, `build` |
+
 ## Sound
 
 | Id | Rule | Check |

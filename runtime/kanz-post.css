@@ -1,0 +1,19 @@
+/* Image posts and news in the paper style (docs/POSTS.md). Fonts and colours come from kanz.css and the paper art. */
+body{overflow:hidden;background:#000}
+#s{--ink:#1c0b29;--pu:#6a25a0;--red:#d8402f;--mut:#75637f;--sh:rgba(28,11,41,.92);position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:hidden;direction:rtl;font-family:var(--body);font-weight:500;color:var(--ink);background:#f5eefb url("../library/paper/board.jpg") 0 0/cover}
+#s *{box-sizing:border-box;margin:0}
+#s.news{--ink:#17121c;--pu:#54188a;--red:#c2321f;--mut:#5d5566;--sh:#17121c;background-color:#f1ece2;background-blend-mode:multiply}
+#s.black{--ink:#f6f2ea;--pu:#d5adef;--red:#ff6a55;--mut:#b9b0bd;--sh:#000;background:#17121c}
+#s.black::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.7px) 0 0/7px 7px}
+.kp>*{position:absolute}.kp{position:absolute;left:0;width:1080px;height:1350px}.kp.wide{width:1920px;height:1080px}
+.kp .t{font-family:var(--head);font-weight:700;line-height:1.16;white-space:nowrap}
+.kp .pu{color:var(--pu)}.kp .red{color:var(--red)}.kp .mut{color:var(--mut)}
+.kp bdi{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.kp .hard{filter:drop-shadow(8px 10px 0 var(--sh))}
+.kp .stick{filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(9px 11px 0 var(--sh))}
+.kp .tag{display:flex;align-items:center;justify-content:center;background:center/100% 100% no-repeat;color:#fff;filter:drop-shadow(5px 8px 0 var(--sh));white-space:nowrap;width:100%;height:100%}
+.kp .floor{left:0;width:100%;height:1200px;background:url("../library/paper/floor.jpg") 0 0/1080px 1000px;border-top:7px solid #1c0b29}.kp.wide .floor{background-size:1920px 1000px}
+.kp .foot{display:flex;justify-content:space-between;gap:30px;color:var(--mut);white-space:nowrap}
+.kp .blank{display:flex;align-items:center;justify-content:center;font-size:44px;color:#5d5566;background:#e4ddd1 repeating-linear-gradient(45deg,rgba(23,18,28,.1) 0 3px,transparent 3px 16px)}
+.kp .in{position:absolute;inset:0}.kp .in>*{position:absolute}
+.kp span.t{position:static}
