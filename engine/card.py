@@ -84,19 +84,22 @@ def scene_hash(c):
 
 
 def art():
-    """The paper art is made on this computer, once (about a minute); it is never in the repo."""
+    """The paper art is made on this computer, once (about 20 seconds); it is never in the repo."""
     if not (ROOT / "library/paper/paper-assets.js").is_file():
-        print("making the paper art, once (about a minute)...", flush=True)
+        print("making the paper art, once (about 20 seconds)...", flush=True)
         subprocess.run([sys.executable, str(ROOT / "engine/paper_art.py")], check=True)
+
+
+def blank(d, series, name, face):
+    own = ROOT / f"library/starters/{series}.js"
+    src = ROOT / "library/starters/face.js" if face else own if own.is_file() else ROOT / "library/starters/story.js"
+    (d / "scene.js").write_text(src.read_text(encoding="utf8").replace("__NAME__", name.replace("*/", "")).replace("__FRAMES__", str(face)), encoding="utf8")
 
 
 def starter(d, a):
     """A blank scene for the series, so nobody starts from an empty file. Without his face also the text lines and a silent voice track."""
     face = a.type.startswith("reel")
-    own = ROOT / f"library/starters/{a.series}.js"
-    src = ROOT / "library/starters/face.js" if face else own if own.is_file() else ROOT / "library/starters/story.js"
-    n = len(list((d / "assets/face").glob("*.jpg")))
-    (d / "scene.js").write_text(src.read_text(encoding="utf8").replace("__NAME__", a.name.replace("*/", "")).replace("__FRAMES__", str(n)), encoding="utf8")
+    blank(d, a.series, a.name, len(list((d / "assets/face").glob("*.jpg"))) if face else 0)
     if face or (d / "build/timing.js").is_file():
         return
     first = 1.8 if a.series == "radar" else 2.1 if a.series == "word" else 3
@@ -107,6 +110,38 @@ def starter(d, a):
     if not (d / "audio/voice.wav").is_file():
         (d / "audio").mkdir(exist_ok=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", "10", str(d / "audio/voice.wav")], check=True)
+
+
+def dress(d, series="", theme="", app=""):
+    """Put a project of make.py in the paper look, or change its style. The scene is replaced only when it is not a paper scene (the old one stays as scene-old.js)."""
+    scene, f = d / "scene.js", d / "video.json"
+    c = json.loads(f.read_text(encoding="utf8")) if f.is_file() else {
+        "schema": "kanz-video-1", "id": d.name, "name": d.name, "kit": "paper", "theme": "light", "series": "any", "stage": "storyboard", "made": now(),
+        "source": {"project": ""}, "recipe": "", "audience": "", "facts": [], "edit": {}, "versions": [], "notes": []}
+    if series and series not in SERIES:
+        sys.exit(f"no style «{series}». Styles: {', '.join(SERIES)}, old")
+    if theme not in ("", "light", "dark"):
+        sys.exit("light or dark")
+    face = len(list((d / "assets/face").glob("*.jpg")))
+    c.update(type="reel-face" if face else "motion", series=series or c["series"], theme=theme or c["theme"])
+    if app:
+        frames(d, app)
+    art()
+    (d / "index.html").write_text(INDEX.format(name=c["name"]), encoding="utf8")
+    save(c)
+    old = scene.read_text(encoding="utf8") if scene.is_file() else ""
+    if "K.paper(" in old and "اكتب العنوان" not in old:
+        return c
+    if old and "K.paper(" not in old and old != (ROOT / "projects/_template/scene.js").read_text(encoding="utf8"):
+        scene.replace(d / "scene-old.js")
+    blank(d, c["series"], c["name"], face)
+    return c
+
+
+def frames(d, app):
+    """The screen recording of a Radar how-to, as frames."""
+    (d / "assets/app").mkdir(parents=True, exist_ok=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-i", app, "-vf", "fps=24,scale=720:-2", "-q:v", "3", str(d / "assets/app/%06d.jpg")], check=True)
 
 
 def new(a):
@@ -127,9 +162,8 @@ def new(a):
         elif s.is_file():
             (d / k).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(s, d / k)
-    if a.app:                                                                # the screen recording of a Radar how-to, as frames
-        (d / "assets/app").mkdir(parents=True)
-        subprocess.run(["ffmpeg", "-v", "error", "-i", a.app, "-vf", "fps=24,scale=720:-2", "-q:v", "3", str(d / "assets/app/%06d.jpg")], check=True)
+    if a.app:
+        frames(d, a.app)
     (d / "index.html").write_text(INDEX.format(name=a.name), encoding="utf8")
     save({"schema": "kanz-video-1", "id": a.slug, "name": a.name, "type": a.type, "kit": "paper", "theme": a.theme, "series": a.series, "stage": "storyboard", "made": now(),
           "source": {"project": a.src}, "recipe": a.recipe, "audience": a.audience, "facts": [], "edit": {}, "versions": [], "notes": []})

@@ -156,7 +156,7 @@ In force since 2026-12-01 (Youssef). How the best reels are cut, step by step: [
 
 | Id | Rule | Checked by |
 | --- | --- | --- |
-| PAPER-1 | New reels may use the cut-paper kit ([PAPER-KIT.md](PAPER-KIT.md)), light or dark: the same style, one switch. The user approves the storyboard before the build; every number on a board is a checked fact, said by him or marked «مثال»; a move with the same object is not repeated within the last 3 kit videos without a reason | `engine/card.py board`, `build` |
+| PAPER-1 | New videos start in the cut-paper look ([PAPER-KIT.md](PAPER-KIT.md)), light or dark, with the same commands and steps as before; its pieces (`P.*`) take the place of the worked example's scene, `K.motion` and the image pass. The old look only when asked (`--style old`). Every number on a board is a checked fact, said by him or marked «مثال» | `engine/make.py --style`, `style`, `engine/lint.py` |
 
 ## Sound
 

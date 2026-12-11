@@ -1,4 +1,4 @@
-/* __NAME__. Blank start: the word opens large, then rolls into what it means. Every line in build/timing.js takes that same large spot by itself. */
+/* __NAME__. Blank start: the word opens large, then rolls into what it means. Every line of script.md takes that same large spot by itself. */
 const END = window.DURATION, F = 1404;
 K.look();
 K.pace({ defaults: "2026-10-18", bed: null });

@@ -169,6 +169,8 @@ def title_problems(proj):
     """SHORT-4: a footage short has K.title, and its text is the pick in shorts/_titles.json (never copied by hand)."""
     import lint
     src = (proj / "scene.js").read_text(encoding="utf-8")
+    if re.search(r"\bP\s*\.\s*title\s*\(", src):  # the paper look has its own title (docs/PAPER-KIT.md)
+        return []
     code = lint.static_scene_findings(src)
     if any(f["kind"] == "title" for f in code):
         return ["no K.title: every short opens with its title (SHORT-4)"]

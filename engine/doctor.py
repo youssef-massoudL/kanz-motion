@@ -37,7 +37,7 @@ def checks(proj=None, shorts=False):
         yield ("OK" if ok else "FAIL", f"python module {mod}", why if ok else "python -m pip install -r requirements.txt")
     lacking = [m for m in ("cv2", "scipy") if importlib.util.find_spec(m) is None]
     yield ("WARN" if lacking else "OK", "paper kit", f"no {' or '.join(lacking)}: python -m pip install -r requirements.txt" if lacking else
-           "ready" if (ROOT / "library/paper/paper-assets.js").is_file() else "ready; makes its paper art on the first storyboard (about a minute)")
+           "ready" if (ROOT / "library/paper/paper-assets.js").is_file() else "ready; makes its paper art with the first video (about 20 seconds)")
     if shorts:
         for mod, why in [("cv2", "shorts face tracking"), ("yt_dlp", "shorts source downloads")]:
             ok = importlib.util.find_spec(mod) is not None

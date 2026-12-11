@@ -9,7 +9,9 @@ Paper is generated here; objects come only from library/objects with status "app
 Writes library/paper/*.png|jpg and library/paper/paper-assets.js (names and sizes, read by the runtime over file://).
 """
 import json
+import os
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import cv2
@@ -47,7 +49,7 @@ def rgba(rgb, a):
 
 
 def duo(L, st):
-    a, b, c = map(hx, st)
+    a, b, c = (hx(x).astype(L.dtype) for x in st)
     L = np.clip(L, 0, 1)[..., None]
     return np.where(L < .5, a + (b - a) * L * 2, b + (c - b) * (L - .5) * 2)
 
@@ -100,8 +102,12 @@ def torn_sheet(w, h, path, base="#ffffff", amp=4.0):
     rgba(p, a).save(path)
 
 
-def load(name):
-    a = np.asarray(Image.open(LIB / f"kanz-{name}-v01.png").convert("RGBA"), float)
+def load(name, crop=False):
+    im = Image.open(LIB / f"kanz-{name}-v01.png").convert("RGBA")
+    if crop:                                                            # only the object and a little air: the empty rest is most of the work
+        x0, y0, x1, y1 = im.getchannel("A").getbbox()
+        im = im.crop((max(0, x0 - 12), max(0, y0 - 12), min(im.width, x1 + 12), min(im.height, y1 + 12)))
+    a = np.asarray(im, np.float32 if crop else float)
     return a, (a[..., :3] @ [.3, .59, .11]) / 255, (a[..., :3].max(-1) - a[..., :3].min(-1)) / (a[..., :3].max(-1) + 1)
 
 
@@ -116,7 +122,7 @@ def save(rgb, a, path, w=640):
     im = im.crop(im.getchannel("A").point(lambda v: 255 * (v > 20)).getbbox())
     if im.height > im.width * 1.25:
         w = round(w * im.width * 1.25 / im.height)
-    im.resize((w, round(w * im.height / im.width)), Image.LANCZOS).save(path, optimize=True)
+    im.resize((w, round(w * im.height / im.width)), Image.LANCZOS).save(path, compress_level=4)
 
 
 def approved():
@@ -127,10 +133,10 @@ def approved():
 def obj(name):
     if name not in approved():
         sys.exit(f"{name}: not an approved object in library/objects/manifest.json (OBJ-2)")
-    a, L, s = load(name)
+    a, L, s = load(name, crop=True)
     al = a[..., 3] / 255
     L = stretch(L, al)
-    m = gf((s > .22).astype(float), 1.2)[..., None]
+    m = gf((s > .22).astype(a.dtype), 1.2)[..., None]
     for suf, th in THEMES.items():
         body = th["pur"] if name in VIVID else th["ink"]
         band = ("#2c0c40", "#5b1c8c", "#a765d6") if name in VIVID else th["pur"]
@@ -158,7 +164,7 @@ def notes():                                                            # single
         fl = np.clip((cv2.warpPerspective(L.astype("float32"), M, (nw, nh), borderMode=cv2.BORDER_REPLICATE) - .05) * 1.1, 0, 1)
         for suf, PP in (("", THEMES[""]["pur"]), ("-r", RED)):
             rgb = duo(fl, PP)
-            Image.fromarray(rgb.astype("uint8")).resize((640, 272), Image.LANCZOS).save(OUT / f"note-{cur}-flat{suf}.png", optimize=True)
+            Image.fromarray(rgb.astype("uint8")).resize((640, 272), Image.LANCZOS).save(OUT / f"note-{cur}-flat{suf}.png", compress_level=4)
             for k, yaw in enumerate((0, 17, -21)):
                 y, pts = np.radians(yaw), []
                 for x, yy in ((-.5, .2125), (.5, .2125), (.5, -.2125), (-.5, -.2125)):
@@ -174,7 +180,7 @@ def notes():                                                            # single
                 for dy in range(0, 4 * ss):
                     base.paste(rim, (0, dy), top.getchannel("A"))
                 base.alpha_composite(top)
-                base.resize((W, H + 6), Image.LANCZOS).save(OUT / f"note-{cur}{k}{suf}.png", optimize=True)
+                base.resize((W, H + 6), Image.LANCZOS).save(OUT / f"note-{cur}{k}{suf}.png", compress_level=4)
 
 
 def base():
@@ -189,8 +195,6 @@ def base():
         torn_sheet(430, 120, OUT / f"{name}.png", col, 3.2)
     notes()
     # chip-34.png and chip-top.png (3D chips, engine-owned) are the only two pieces kept in the repo: nothing here can draw them again
-    for n in DEFAULT:
-        obj(n)
 
 
 def series():
@@ -211,6 +215,18 @@ def series():
         out = np.dstack([p * (1 - rim) + a[:, :, :3] * rim, a[:, :, 3]])
         Image.fromarray(out.clip(0, 255).astype("uint8")).transpose(Image.Transpose.FLIP_TOP_BOTTOM).save(OUT / f"torn-cover{d}.png")
     rng = old
+
+
+def everything():
+    """The whole set, on every core: the objects in helpers, paper and torn edges here (one random stream, so the order matters)."""
+    n = max(1, min(10, (os.cpu_count() or 2) - 1, len(DEFAULT)))
+    with ProcessPoolExecutor(n) as ex:
+        jobs = [ex.submit(obj, x) for x in DEFAULT]
+        base()
+        series()
+        for j in jobs:
+            j.result()
+    index()
 
 
 def index():
@@ -250,7 +266,5 @@ if __name__ == "__main__":
         [obj(n) for n in args]
         index()
     else:
-        base()
-        series()
-        index()
+        everything()
     print("library/paper:", len(list(OUT.glob("*.png"))), "png,", round(sum(p.stat().st_size for p in OUT.iterdir()) / 1e6, 1), "MB")

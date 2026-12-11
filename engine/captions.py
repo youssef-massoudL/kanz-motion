@@ -16,6 +16,7 @@ times interpolated from their neighbours.
 import difflib
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -140,7 +141,42 @@ def main(proj):
                  + ". Write each line as `Arabic translation {{English he says}}` in script.md.")
 
 
+def silent(proj):
+    """No voice: every line of script.md is one subtitle, for as long as it takes to read. `[2.5]` before a line sets its seconds.
+    silent.json {"start": 3}: when the first line comes (after the title). A silent audio/voice.wav keeps the rest of the engine the same."""
+    proj = Path(proj)
+    md = (proj / "script.md").read_text(encoding="utf-8")
+    t, toks, caps = float(json.loads((proj / "silent.json").read_text(encoding="utf-8")).get("start", 3)), [], []
+    for row in (l.strip() for l in caption_body(md).splitlines() if l.strip()):
+        m = re.match(r"\[([\d.]+)\]\s*(.+)", row)
+        row, on, words = m[2] if m else row, False, []
+        if row.count("*") % 2:
+            sys.exit(f"script.md: a * is missing its pair: {row}")
+        for w in row.split():                                    # *two words* colours both
+            k = w.count("*")
+            words.append({"w": w.replace("*", ""), "key": on or k > 0})
+            on = on != (k % 2 == 1)
+        secs = float(m[1]) if m else max(1.6, 0.8 + 0.3 * len(words))
+        caps.append({"start": round(t, 3), "end": round(t + secs, 3), "words": words})
+        step = secs / len(words)
+        toks += [{**w, "eol": i == len(words) - 1, "start": round(t + i * step, 3), "end": round(t + (i + 1) * step, 3)} for i, w in enumerate(words)]
+        t += secs
+    if not caps:
+        sys.exit("script.md has no text between the caption markers")
+    end = round(t + 0.4, 2)                                       # PACE-6
+    voice, out = proj / "audio" / "voice.wav", proj / "build"
+    voice.parent.mkdir(exist_ok=True)
+    out.mkdir(exist_ok=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", str(end), "-bitexact", str(voice)], check=True)
+    (out / "timing.js").write_text("window.TOKENS=" + json.dumps(toks, ensure_ascii=False) + ";\nwindow.CAPTIONS=" + json.dumps(caps, ensure_ascii=False)
+                                   + f";\nwindow.DURATION={end};\n", encoding="utf-8")
+    (out / "timing.provenance.json").write_text(json.dumps(stamp(voice, spoken_text(md))), encoding="utf-8")
+    for c in caps:
+        print(f"  {c['start']:5.1f} - {c['end']:5.1f} s  " + " ".join(w["w"] for w in c["words"]))
+    print(f"no voice: {len(caps)} lines, {end:.1f}s")
+
+
 if __name__ == "__main__":
     from console import utf8
     utf8()
-    main(sys.argv[1])
+    silent(sys.argv[1]) if "--silent" in sys.argv else main(sys.argv[1])

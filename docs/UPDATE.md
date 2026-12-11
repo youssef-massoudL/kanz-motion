@@ -63,10 +63,12 @@ Then (both routes):
 Recent changes (2026-12-11, no re-render needed):
 
 - **New look, the paper kit:** nine series (workshop question, money myth, he said it, comment reply, any other reel, money story, money race, Radar
-  how-to, Kanz dictionary), each with its own title and cover, light or dark. Start with `python engine/card.py new`; the guide is
+  how-to, Kanz dictionary), each with its own title and cover, light or dark. You work the same way as before; just name
+  the style ("make it a money story, dark"). `--style old` is the look before. The guide is
   `docs/PAPER-KIT.md`. Older videos are unchanged.
-- **Install again once:** `python -m pip install -r requirements.txt` (OpenCV and SciPy are new there). The first storyboard makes the paper art on your
-  computer, about a minute and 80 MB; it happens once.
+- **Install again once:** `python -m pip install -r requirements.txt` (OpenCV and SciPy are new there). The first video makes the paper art on your
+  computer, about 20 seconds and 80 MB; it happens once.
+- **No voice needed:** `make.py silent <name>` times the lines of `script.md` as subtitles.
 
 Recent changes (2026-12-01, no re-render needed):
 

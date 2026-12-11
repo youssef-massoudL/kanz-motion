@@ -1,5 +1,5 @@
 /* __NAME__. Blank start for a video without his face: the title over one object, then one P.scene per idea (docs/PAPER-KIT.md).
- * What is said or shown as text: build/timing.js. His voice: replace audio/voice.wav (it is silence now). */
+ * The words: script.md (a voice, or make.py silent). */
 const END = window.DURATION, F = 1262, t0 = 3;
 K.look();
 K.pace({ defaults: "2026-10-18", bed: null });

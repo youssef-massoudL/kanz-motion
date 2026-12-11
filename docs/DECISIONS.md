@@ -433,3 +433,6 @@ existing runtime behavior. The four approved drawn-scene references are the expl
   old covers"): title under his face, locked. Phone size and zoom in a Radar how-to are chosen per video.
   Text stays between y 270 and 1440. Subtitles end at y 1426; in a split they sit on the tear. Replaces "at most to y 1500" for the paper look
   only. His face is found with `engine/face_points.py` (eyes, mouth, chin per frame). Rule: SHORT-12.
+- **New styles, same way of working** (Youssef 2026-12-11: "why over complicate this, I want it to just be like the old ones but with the new styles, i can edit or tell
+  claude what to do in the same way as before"). `make.py new`/`script` start in the paper look, `--style` names it, `make.py style` changes it, `make.py silent` times a
+  video with no voice from `script.md`; review and ship are the old ones. `card.py` stays for Kanz Studio. Rule: PAPER-1.

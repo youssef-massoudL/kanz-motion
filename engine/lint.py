@@ -667,6 +667,10 @@ def short_findings(page, frames, fine, step, every, defaults_on, profile=""):
                  "cut": bool(info["cut"]), "words": info["words"]}
 
 
+# what still holds in the paper look (docs/PAPER-KIT.md): his face, the cuts and the ending
+PAPER_KEEPS = ('structure', 'on-face', 'freeze', 'short-metadata', 'end-cut', 'face-share', 'board-alone', 'face-overlap', 'mid-word-cut', 'long-tail', 'follow-light')
+
+
 def main():
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -848,6 +852,17 @@ def main():
                   "covered": covered, "under_captions": under, "edge": edge,
                   "fill_median": sorted(cov)[len(cov) // 2] if cov else 0, "short": short}
         findings = legacy_findings(report, a.fill, a.hook) + new_findings
+        if page.evaluate("!!K.P"):  # the paper look draws its own board: its own check reads it, the board rules above cannot
+            import card
+            dead, thin, hook, first_fill = [], [], None, 1.0
+            report.update(dead=dead, thin=thin, hook_late=hook, first_fill=first_fill)
+            findings = [h for h in findings if h['kind'] in PAPER_KEEPS]
+            rep = page.evaluate("K.P.report()")
+            findings += [dict(kind='paper', t=x['t'] or 0, why=x['text']) for x in card.layout_check(page, rep)]
+            if any('اكتب العنوان' in str(f.get('value', '')) for f in rep['fields']):
+                findings.append(dict(kind='paper', t=0, why='the title is still the blank one'))
+            findings += [dict(kind='paper', t=0, why=f'the title needs «{m}»') for m in rep.get('missing', [])]
+            new_findings = findings
         if errors:
             findings.append(dict(kind='structure', t=0, why='page errors', detail=errors))
         allowances = []
@@ -895,7 +910,7 @@ def main():
         extra = ('digits', 'small-text', 'crowded-board', 'caption-repeat') if defaults_on else ()
         extra += ('on-face', 'freeze', 'title', 'short-metadata', 'end-cut', 'face-share', 'board-alone', 'face-overlap', 'mid-word-cut', 'caption-switch', 'sfx-overlap',
                   'sfx-orphan', 'stray-currency', 'tight-gap', 'headline-cross', 'long-tail', 'hook-replay', 'still-image', 'idle-motion', 'follow-light')
-        for kind in ('text-on-text', 'covered-shape', 'caption-band', 'brief', 'half-built-arrival', 'markup-crossing-text', 'structure') + extra:
+        for kind in ('paper', 'text-on-text', 'covered-shape', 'caption-band', 'brief', 'half-built-arrival', 'markup-crossing-text', 'structure') + extra:
             hits = [h for h in new_findings if h['kind'] == kind]
             print(f'  {kind}: {len(hits)} finding(s)')
             for h in hits:

@@ -10,6 +10,13 @@ Script route (ElevenLabs voice, needs .env)
     python engine/make.py tts <name> [speed] [pause] # script check, voice per paragraph joined by [pause] s (0.25),
                                                     # captions, then the voice check (Scribe vs script)
     python engine/make.py voicecheck <name>         # re-run the voice check alone
+No voice: the text is read on screen
+    python engine/make.py silent <name>             # script.md -> timed subtitles, one line on screen per line ([2.5] before
+                                                    # a line = seconds). Edit script.md later and just run review or ship again
+The look (docs/PAPER-KIT.md): new and script start in the paper look
+    python engine/make.py script <name> --style myth --dark     # any of them: question, myth, proof, reply, story, race,
+                                                    # radar, word, any (library/series.json); --style old = the look before it
+    python engine/make.py style <name> <style> [light|dark]     # put any project in it, or change the style later
 Both routes
     python engine/make.py breaths <name>            # list audible breaths/sighs to mute (audio/edl.json "mute")
     python engine/make.py captions <name>           # time script.md against the final voice (forced alignment)
@@ -89,14 +96,23 @@ def run(cmd):
     subprocess.run(cmd, check=True, cwd=ROOT)
 
 
-def scaffold(proj):
+def scaffold(proj, style="any", theme="light", app=""):
+    import card
+    if style != "old" and style not in card.SERIES:
+        sys.exit(f"no style «{style}». Styles: {', '.join(card.SERIES)}, old")
     proj.mkdir(parents=True, exist_ok=False)
     (proj / "audio").mkdir()
+    if style != "old":
+        card.dress(proj, style, theme, app)
+        return
     for f in ["index.html", "scene.js"]:
         shutil.copy2(ROOT / "projects" / "_template" / f, proj / f)
 
 
 def captions(proj):
+    if (proj / "silent.json").exists():
+        run([PY, "engine/captions.py", proj, "--silent"])
+        return
     # forced alignment first (cached by hash, so unchanged script + voice costs no API call)
     synthetic = '"no_align": true' in ((proj / "transcript.json").read_text(encoding="utf-8") if (proj / "transcript.json").exists() else "")
     if eleven.has_key() and not synthetic and (proj / "script.md").exists() and (proj / "audio" / "voice.wav").exists():
@@ -201,6 +217,8 @@ def check(proj, name, version, picture=True, partial=False):
     lufs = float(found[-1]) if found else None
     if lufs is None:
         problems.append("loudness not measured")
+    elif (proj / "silent.json").exists() and lufs < -16.0:
+        print(f"quieter than -16 is fine here: effects only, no voice ({lufs} LUFS)")
     elif abs(lufs + 16.0) > LUFS_TOLERANCE:
         problems.append(f"loudness {lufs} LUFS, outside -16 +/- {LUFS_TOLERANCE}")
     print(f"{mp4.name}: {dur:.1f}s, integrated loudness {lufs if lufs is not None else '?'} LUFS (target -16)")
@@ -320,17 +338,24 @@ def main():
     host = "--host" in sys.argv
     partial = "--partial" in sys.argv
     argv = [a for a in sys.argv if a not in ("--local", "--host", "--partial")]
+    look = {"style": "any", "theme": "dark" if "--dark" in argv else "light", "app": ""}
+    argv = [a for a in argv if a not in ("--dark", "--light")]
+    for k in ("style", "app"):
+        if f"--{k}" in argv:
+            i = argv.index(f"--{k}")
+            look[k] = argv[i + 1] if i + 1 < len(argv) else sys.exit(f"--{k} needs a value")
+            del argv[i:i + 2]
     step, name = argv[1], argv[2]
     if partial and step != "check":
         sys.exit("--partial is only for check on a small revision; first deliveries use ship (REV-3)")
     arg = argv[3] if len(argv) > 3 else None
     proj = project_dir(name)
     out = proj / "out"
-    if step in ("captions", "retime", "stills", "review", "render", "ship") and not (proj / "transcript.json").exists():
-        sys.exit(f"{name} has no voice yet: run `make.py tts {name}` (script route) or `make.py audio {name}` first.")
+    if step in ("captions", "retime", "stills", "review", "render", "ship") and not (proj / "transcript.json").exists() and not (proj / "silent.json").exists():
+        sys.exit(f"{name} has no voice yet: run `make.py tts {name}` (script route) or `make.py audio {name}` first. No voice wanted: `make.py silent {name}`.")
     if step == "new":
         src = Path(arg)
-        scaffold(proj)
+        scaffold(proj, **look)
         shutil.copy2(src, proj / "audio" / ("source" + src.suffix))
         run(TRANSCRIBE + [proj / "audio" / ("source" + src.suffix), proj / "transcript.raw.json"])
         print(f"\nNext: write {proj / 'audio' / 'edl.json'} (keep ranges, speed) from transcript.raw.json"
@@ -343,20 +368,33 @@ def main():
         print(f"\nIsolated voice -> {clean}. Compare it with {src.name}; if it sounds better, set"
               f' "source": "{clean.name}" in audio/edl.json (timings are unchanged).')
     elif step == "audio":
+        (proj / "silent.json").unlink(missing_ok=True)  # it has a voice now
         run([PY, "engine/edit_audio.py", proj])
         run(TRANSCRIBE + [proj / "audio" / "voice.wav", proj / "transcript.json"])
         wrote = voice_script_stub(proj)
         print(f"\nNext: correct {proj / 'script.md'}" + (" (prefilled from transcript.json between the caption markers)"
               if wrote else " (kept as it was)") + ": fix recognition slips, mark *keywords*")
     elif step == "script":
-        scaffold(proj)
+        scaffold(proj, **look)
         (proj / "script.md").write_text(SCRIPT_STUB, encoding="utf-8")
         print(f"Next: paste the copy into {proj / 'script.md'} between the markers, mark *keywords*, then sample/tts")
+    elif step == "style":
+        import card
+        c = card.dress(proj, arg or "", argv[4] if len(argv) > 4 else "", look["app"])
+        print(f"{name}: {c['series']}, {c['theme']}")
+    elif step == "silent":
+        if (proj / "audio" / "voice.wav").exists() and not (proj / "silent.json").exists():
+            sys.exit(f"{name} has a voice already: silent would replace it with silence. Move audio/voice.wav away first if you want that.")
+        c = proj / "video.json"
+        series = json.loads(c.read_text(encoding="utf-8")).get("series") if c.exists() else ""
+        (proj / "silent.json").write_text(json.dumps({"start": {"word": 2.1, "race": 2.9}.get(series, 3)}), encoding="utf-8")
+        captions(proj)
     elif step == "sample":
         run([PY, "engine/tts.py", proj, "--sample", "--speed", arg or "1.0"])
     elif step == "tts":
         run([PY, "engine/voicecheck.py", proj, "--pre"])
         pause = argv[4] if len(argv) > 4 else "0.25"
+        (proj / "silent.json").unlink(missing_ok=True)  # it has a voice now
         run([PY, "engine/tts.py", proj, "--speed", arg or "1.0", "--pause", pause])
         captions(proj)
         run([PY, "engine/voicecheck.py", proj])

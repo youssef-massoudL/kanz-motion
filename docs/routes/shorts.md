@@ -45,7 +45,9 @@ scene but not render it).
    (1 until Ahmed chooses). An optional `text` overrides the chosen option. Run
    `python engine/captions.py projects/short-<slug>` after caption or title edits: it writes `build/timing.js`,
    including `window.TITLE`, face boxes and freezes. Follow the [image pass](images.md) before writing the scene.
-5. **Scene.** Adapt the worked example into the scaffold. In `index.html`, load `runtime/kanz-footage.js` after the
+5. **Look.** `python engine/make.py style short-<slug> myth` (or another style, `dark` too) puts the cut in the paper look with a blank scene; write it with
+   [PAPER-KIT.md](../PAPER-KIT.md), where `P.title` replaces `K.title`. The cutting, title, split and ending rules below still hold. Old look: go on without this step.
+   **Scene.** Adapt the worked example into the scaffold. In `index.html`, load `runtime/kanz-footage.js` after the
    existing runtime scripts and before `scene.js` (also `runtime/kanz-split.js` for workshops);
    `K.footage({dir: "assets/face", n, windows})`, with `n` from the extracted frame count.
    - Graphics: `K.motion()` after `K.pace(...)` and the generated pieces from [MOTION-LANGUAGE.md](../MOTION-LANGUAGE.md)

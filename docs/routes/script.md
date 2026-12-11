@@ -11,6 +11,9 @@ the scene to copy for any new Reel).
    and ask him if he has not named one.
 2. **Project.** `python engine/make.py script <slug>` (English slug). Paste the copy verbatim between the caption markers
    of `script.md`, mark `*keywords*`, flag doubts; never rewrite it (VOICE-6).
+   Every new project starts in the paper look; name the style that fits with `--style story|myth|race|word|radar|question|proof|reply|any` and add `--dark`
+   if wanted. Then write `scene.js` with [PAPER-KIT.md](../PAPER-KIT.md), not with the old worked example; no image pass is needed. `--style old` = the look before.
+   **No voice wanted:** `make.py silent <slug>`, skip steps 3 to 5, and every line of `script.md` becomes one subtitle.
 3. **Speed.** `make.py sample <slug> 1.0` and `make.py sample <slug> 1.15` for Ahmed to pick.
 4. **Generate the voice.** `make.py tts <slug> <speed>`. Before generating, `voicecheck.py --pre` lists script patterns the clone gets
    wrong (`library/voice/lexicon.json`); it voices one paragraph at a time (cached in `audio/_tts`, so fix rounds re-roll
@@ -23,8 +26,8 @@ the scene to copy for any new Reel).
    1.2), and write the scene against the retimed timings (VOICE-5).
    A re-do with "the same voice track" keeps the approved take and retimes it to today's pace (VOICE-10,
    quiz 2026-10-20, Q6; US Dollar v6): `python engine/make.py retime <slug>`. Tempo 1.08, pauses to 0.3 s.
-6. Continue with the shared steps in [AGENTS.md](../../AGENTS.md): image pass, scene, review, ship.
+6. Continue with the shared steps in [AGENTS.md](../../AGENTS.md): scene, review, ship (the image pass only in the old look).
 
-Open on an illustration: a drawn scene in the Live C v10 style under the headline, visible on frame 1 and moving
+Old look only: open on an illustration: a drawn scene in the Live C v10 style under the headline, visible on frame 1 and moving
 with the opening words; never a still photo or a static icon (HOOK-1..4). Captions wait for the end of the question
 only when the headline shows it (HOOK-3). Pictures arrive and sit still; the explanation moves (PACE-9).

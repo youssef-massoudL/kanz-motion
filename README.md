@@ -47,8 +47,8 @@ voice note ─► transcribe (word timings) ─► cut retakes, tighten pauses, 
   per reel. Guide: [docs/MOTION-LANGUAGE.md](docs/MOTION-LANGUAGE.md); references it grows from:
   `library/references/`; demo: `projects/_motion-demo`.
 - **Paper kit and series** (2026-12-11): the cut-paper look, light and dark, for new reels with or without his face. Nine series, each with its
-  own title and cover (`library/series.json`), a blank starter for each (`library/starters/`), a card per video, a storyboard to approve before a
-  build, and checks for sourced numbers and safe zones. The art is made on your computer the first time. Guide: [docs/PAPER-KIT.md](docs/PAPER-KIT.md).
+  own title and cover (`library/series.json`), a blank starter for each (`library/starters/`). Same steps as before: `make.py script <name> --style story`,
+  then review and ship. The art is made on your computer the first time. Guide: [docs/PAPER-KIT.md](docs/PAPER-KIT.md).
 - **Rendering** (quiz 2026-10-20, Q8): local by default, one Chromium job at a time across all checkouts.
   `KANZ_RENDER_HOST` alone never routes a job remotely. Only when Ahmed asks, add `--host` to
   `make.py render`, `ship` or `remix`; `--local` remains an accepted no-op.
@@ -63,6 +63,7 @@ cd kanz-motion
 npm ci
 python -m pip install -r requirements.txt
 python -m playwright install chromium
+python engine/paper_art.py                      # the paper art of the paper kit, once, about 20 seconds
 python engine/make.py doctor                    # checks tools, fonts, keys, render host, Codex, references
 python engine/make.py review us-dollar-decisions-pace 3,20,45   # smoke test: examples/us-dollar-decisions-pace/out/review.jpg
 ```
@@ -241,7 +242,7 @@ with its check; `projects/_guards-demo` shows every one, clean and broken):
 | `runtime/` | `kanz.js` (timeline + components) and `kanz.css` (brand tokens, layout); `kanz-look.js/.css` look v2 (safe zones, light, depth, documents, photos, maps, counting numbers, piles), see [docs/LOOK-V2.md](docs/LOOK-V2.md); `kanz-pace.js` pacing layer (arrive built, drift, carry, room tone, frame guard), see [docs/PACE.md](docs/PACE.md); `kanz-3d.js` (`K.flip`, `K.browser`, `K.fold`, worked example `projects/_3d-demo`); `kanz-snap.js` (`K.screen` full-screen photos, `K.snap35` disposable prints); `kanz-footage.js` (`K.footage`, face windows for shorts); `kanz-split.js` (`K.split`, the 50/50 workshop split); `kanz-workshop.js` (opt-in workshop editor preset: `K.cutBefore`, `K.boardSwap`, `K.candleSeries`, `K.onScreenSounds`, see [docs/routes/workshop-editor-preset.md](docs/routes/workshop-editor-preset.md)) |
 | `brand/` | Kanz fonts (Thmanyah Display, IBM Plex Sans Arabic with its OFL licence), logo and colour tokens (from the Kanz repo's `assets/kanz-brand-current`) |
 | `library/objects/` | grayscale editorial objects (from the Kanz motion library), `manifest.json` (approved / candidate status of each) and their `PROVENANCE-*.md` generation records |
-| `library/series.json`, `library/starters/` | the look of each series, and the blank scene `engine/card.py new` copies (paper kit) |
+| `library/series.json`, `library/starters/` | the look of each series, and the blank scene a new project starts with (paper kit) |
 | `library/paper/` | the paper art, made by `engine/paper_art.py` on each computer (only the two 3D chips are in Git) |
 | `library/scenes/` | the four approved drawn-scene references (Live C v10 style) and their prompts, for causes, actors and stories (EXPL-1) |
 | `library/backgrounds/` | the approved charcoal grain background |
