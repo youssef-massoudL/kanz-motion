@@ -169,7 +169,9 @@ So a motion video is worth making only when it is built for that.
 11. **Captions carry the sentences** when there is no voice: full-sentence captions, and the boards hold only numbers and
     labels (never the same words as the caption, TXT-3). Keyword underline sits below the text.
 12. **Arabic layout**: the first item on the right, but price and time lines still run left to right (a line falling to
-    the left reads as a rise). Western digits with ٪ (NUM-3); write «دولار», not «$», in Arabic labels.
+    the left reads as a rise). Western digits with ٪ (NUM-3); an amount is `$39.8` (NUM-5), a label with no amount says «دولار».
+    A rise or fall carries a sign or an arrow, not colour alone (NUM-6); points are not percent (NUM-7); name the metric,
+    and trading value is not money coming in (NUM-8).
 13. **Sound**: SFX on the moments, no constant room-tone bed unless asked (`K.pace({ bed: null })`), about -16 LUFS.
 
 **Finish**

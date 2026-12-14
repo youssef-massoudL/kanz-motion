@@ -94,7 +94,10 @@ they were.
 | NUM-2 | No "مثال افتراضي" tag when the voice frames the figures as an example ("خلينا نقول", "لو") | eye |
 | NUM-3 | One digit system: Western digits with the Arabic percent sign (`35`, `65٪`), on screen and in captions | `digits` |
 | NUM-4 | Bars that compare numbers share one scale and zero baseline (`K.scale`); small true gaps get a bracket | `bars` |
-| NUM-5 | A dollar amount is written `$39.8`, the $ on the left of its digits and on their line: `K.money(39.8)` on screen; captions do it by themselves with the 2026-10-18 defaults | `stray-currency` |
+| NUM-5 | A dollar amount is written `$39.8`, the $ on the left of its digits and on their line: `K.money(39.8)` on screen; captions do it by themselves with the 2026-10-18 defaults. A label with no amount (a series name, «سعر الدولار») writes the word «دولار» | `stray-currency` |
+| NUM-6 | Up and down are never shown by colour alone: every rise or fall carries a sign (`+3٪`, `−2٪`) or an arrow beside the purple or red | eye |
+| NUM-7 | A change between two percentages says which it is: «نقطة» for points (25٪ → 27٪ = +2 نقطة), ٪ only for the relative change. No relative change when the start is 0 or tiny; parts of a whole share one total, and a zero share gets its label outside the bar | eye |
+| NUM-8 | Name the metric: number of stocks, trading value, volume and investors are different numbers and never stand in for each other; trading value (turnover) is not money flowing in | eye |
 | TXT-1 | Size floors in board px: source lines 28 px, labels 34 px | `small-text` |
 | TXT-2 | At most four labelled elements on a board at once; split a busier board into two beats | `crowded-board` |
 | TXT-3 | No label that repeats the caption word for word; a label adds what the caption doesn't say | `caption-repeat` |
@@ -163,6 +166,8 @@ In force since 2026-12-01 (Youssef). How the best reels are cut, step by step: [
 | Id | Rule | Checked by |
 | --- | --- | --- |
 | POST-1 | Image posts and news are made with `engine/post.py` ([POSTS.md](POSTS.md)), in the approved designs. Every number on a picture or in its caption has a row with its source and date, or the picture says «مثال»; the user approves the board before the final pictures are made. Reel covers are not made there | `engine/post.py board`, `build` |
+| POST-2 | Phone size: read `out/board.jpg` at 100 % zoom (each picture is 380 px wide there, about a phone feed); a word that can't be read there is too small, whatever the board's checks say | eye |
+| POST-3 | Redesigning a post or turning an infographic or article into a post or reel: first list every fact in the original (headline, label, number, unit, sign, date, period, source) in `projects/<slug>/ledger.md`, each marked kept, reworded or dropped on purpose; nothing goes missing by accident, and a dropped fact is said to the user | eye, `ledger.md` |
 
 ## Sound
 

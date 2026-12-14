@@ -439,3 +439,13 @@ existing runtime behavior. The four approved drawn-scene references are the expl
 - **Image posts and news in the paper style** (Youssef 2026-12-11, picks on the designs page). In: the cut note, the piles, the three roads, the Friday report with real photos, breaking in
   black and in the newspaper, a decision in one picture and in three, a big move with its chart, the news video, and the lessons and news posts approved earlier the same day. Out: the
   strong-line post ("Keep the covers as we agreed upon it"), counted calendar pages, the lines chart, the one-story scenario, the Friday report with objects, the bear. Rule: POST-1.
+
+## 2026-12-14
+
+- **Design-critique guardrails** (Youssef 2026-12-14: "Yes, add them", after comparing an outside social-design critique
+  checklist with these rules). From it, only what the rules lacked: rises and falls never by colour alone (NUM-6);
+  percentage points vs percent, no relative change from zero, one total for parts of a whole (NUM-7); the metric named,
+  trading value is not money coming in (NUM-8); the post board read at 100 % zoom as the phone-size check (POST-2); a
+  ledger of every fact when redesigning or converting a piece (POST-3). Its 100-point score was not adopted: it scores
+  still pictures, not what our reels win on. The «$» clash with WINNING-FORMULA section 7 is settled for NUM-5: an
+  amount is `$39.8`, a label with no amount says «دولار». Rules: NUM-5..8, POST-2, POST-3.

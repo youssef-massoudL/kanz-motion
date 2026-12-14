@@ -358,7 +358,7 @@ def board(a):
     b = c.get("board") or {}
     c["board"] = {"made": now(), "seen": look, "approved": b.get("approved") if b.get("seen") == look else None}
     save(c)
-    print("look at:", d / "out/board.jpg", f"({len(files)} pictures)")
+    print("look at:", d / "out/board.jpg", f"({len(files)} pictures) at 100 % zoom: that is about phone size (POST-2)")
     print("\n".join(f"  [{f['kind']}] {f['where']}: {f['text']}" for f in found) or "  nothing to fix")
     dates = dict.fromkeys(m for p in c["pages"] for _, v in walk(p) if isinstance(v, str) for m in DATES.findall(v))
     if dates:

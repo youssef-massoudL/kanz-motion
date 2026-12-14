@@ -68,7 +68,11 @@ Every number on a picture or in the caption needs one row in `facts`. `board` ad
 ## Rules
 
 - The picture shows what the words say: the notes are one pound and one dollar, so write «جنيه من 2022», not 100.
-- One idea per picture, readable at phone size. Purple is up or "look here", red is only a loss.
+- One idea per picture, readable at phone size: open `out/board.jpg` at 100 % zoom, where each picture is about as wide as on a phone feed, and read every word there (POST-2).
+- Purple is up or "look here", red is only a loss, and neither works alone: a rise or fall also has its sign or an arrow (NUM-6).
+- A change between two percentages is in «نقطة» (25٪ → 27٪ = +2 نقطة); ٪ is only the relative change (NUM-7). Say which number it is: stocks, trading value, volume or
+  investors, and never call trading value money coming in (NUM-8).
+- Redesigning an old post, or making a post from an infographic or article: list every fact of the original in `ledger.md` first (kept, reworded, dropped on purpose) (POST-3).
 - Educational, never advice: no ticker with an entry or a stop, no promises, never «مضمون». «محتوى تعليمي، مش توصية» is on the picture by itself (a lesson has it on the last page).
 - Western digits with ٪. Never a woman seen from behind. Only photos we may use.
 - Reel covers are not made here: they are locked (PAPER-KIT, Cover).
